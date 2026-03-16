@@ -1,0 +1,28 @@
+<div class="product-details-container" *ngIf="product">
+  <div class="notification" *ngIf="showNotification">
+    {{ notificationMessage }}
+  </div>
+
+  <button (click)="router.navigate(['/'])" class="back-button">← Back to Products</button>
+
+  <div class="product-details">
+    <img [src]="product.url" [alt]="product.name" class="product-image-large" (error)="onImageError($event)">
+    
+    <div class="product-info">
+      <h1>{{ product.name }}</h1>
+      <p class="product-price">${{ product.price.toFixed(2) }}</p>
+      <p class="product-description">{{ product.description }}</p>
+      <button (click)="addToCart(product)" class="add-to-cart-btn">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="not-found" *ngIf="!product">
+  <p>Product not found.</p>
+  <button (click)="router.navigate(['/'])" class="back-button">← Back to Products</button>
+</div>
+
+
+
